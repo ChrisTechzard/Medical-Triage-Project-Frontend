@@ -38,9 +38,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final seen = store.hasSeenOnboarding;
       final user = store.currentUser;
       final loggedIn = user != null;
+      final forceIntro = state.uri.queryParameters['intro'] == '1';
 
       // Splash always allowed (it will route itself) but keep simple
       if (loc == '/splash') return null;
+
+      // Bookmarkable direct link to replay the three intro screens on web.
+      if (forceIntro) return loc == '/onboarding' ? null : '/onboarding?intro=1';
 
       if (!seen && loc != '/onboarding') return '/onboarding';
       if (seen && loc == '/onboarding') return loggedIn ? _homeFor(user.role) : '/login';

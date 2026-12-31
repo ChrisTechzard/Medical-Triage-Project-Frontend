@@ -191,12 +191,22 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.textMuted),
                                 ),
                                 const SizedBox(height: 10),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
+                                Wrap(
+                                  alignment: WrapAlignment.center,
+                                  crossAxisAlignment: WrapCrossAlignment.center,
                                   children: [
                                     const Text('New to My OD? '),
                                     TextButton(onPressed: () => context.go('/register'), child: const Text('Create account')),
                                   ],
+                                ),
+                                const SizedBox(height: 8),
+                                OutlinedButton.icon(
+                                  onPressed: () {
+                                    ref.read(mockStoreProvider).resetOnboarding();
+                                    context.go('/onboarding?intro=1');
+                                  },
+                                  icon: const Icon(Icons.play_arrow_rounded, size: 18),
+                                  label: const Text('Replay intro'),
                                 ),
                               ],
                             ),

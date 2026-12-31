@@ -14,6 +14,9 @@ class GpDashboardScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final store = ref.watch(mockStoreProvider);
+    final user = ref.watch(currentUserProvider);
+    final doctorName = (user?.name ?? '').trim().isNotEmpty ? user!.name.trim() : 'Doctor';
+    final greeting = doctorName.startsWith('Dr.') ? doctorName : 'Dr. $doctorName';
     final all = store.consultations;
     final queued = all.where((c) => c.status == ConsultationStatus.queued).toList()
       ..sort((a, b) => a.priority.rank.compareTo(b.priority.rank));
@@ -26,6 +29,10 @@ class GpDashboardScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Text('Welcome back, $greeting', style: Theme.of(context).textTheme.headlineMedium),
+          const SizedBox(height: 6),
+          Text('Here is your consultation overview for today.', style: Theme.of(context).textTheme.bodyMedium),
+          const SizedBox(height: 24),
           Wrap(
             spacing: 16,
             runSpacing: 16,

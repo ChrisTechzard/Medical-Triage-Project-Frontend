@@ -49,62 +49,77 @@ class _GpQueueScreenState extends ConsumerState<GpQueueScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Consultation queue', style: Theme.of(context).textTheme.headlineSmall),
+          Text('Consultation queue', style: Theme.of(context).textTheme.headlineMedium),
           const SizedBox(height: 4),
           const Text('Review assigned cases by triage priority and status. (Mock data)', style: TextStyle(color: AppColors.textSecondary)),
           const SizedBox(height: 16),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
-              child: Wrap(
-                spacing: 12,
-                runSpacing: 12,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  SizedBox(
-                    width: 320,
-                    child: TextField(
-                      decoration: const InputDecoration(
-                        hintText: 'Search patient, complaint, or ID...',
-                        prefixIcon: Icon(Icons.search),
-                        isDense: true,
-                      ),
-                      onChanged: (v) => setState(() => _query = v),
-                    ),
+              child: LayoutBuilder(builder: (context, constraints) {
+                final wide = constraints.maxWidth >= 760;
+                final search = TextField(
+                  decoration: const InputDecoration(
+                    hintText: 'Search patient, complaint, or ID...',
+                    prefixIcon: Icon(Icons.search),
+                    isDense: true,
                   ),
-                  SizedBox(
-                    width: 200,
-                    child: DropdownButtonFormField<String>(
-                      initialValue: _status,
-                      decoration: const InputDecoration(labelText: 'Status', isDense: true),
-                      items: const [
-                        DropdownMenuItem(value: 'all', child: Text('All statuses')),
-                        DropdownMenuItem(value: 'queued', child: Text('Queued')),
-                        DropdownMenuItem(value: 'active', child: Text('Active')),
-                        DropdownMenuItem(value: 'completed', child: Text('Completed')),
-                        DropdownMenuItem(value: 'escalated', child: Text('Escalated')),
-                      ],
-                      onChanged: (v) => setState(() => _status = v ?? 'all'),
-                    ),
-                  ),
-                  SizedBox(
-                    width: 200,
-                    child: DropdownButtonFormField<String>(
-                      initialValue: _priority,
-                      decoration: const InputDecoration(labelText: 'Triage priority', isDense: true),
-                      items: const [
-                        DropdownMenuItem(value: 'all', child: Text('All priorities')),
-                        DropdownMenuItem(value: 'emergency', child: Text('Emergency')),
-                        DropdownMenuItem(value: 'urgent', child: Text('Urgent')),
-                        DropdownMenuItem(value: 'routine', child: Text('Routine')),
-                        DropdownMenuItem(value: 'selfCare', child: Text('Self-care')),
-                      ],
-                      onChanged: (v) => setState(() => _priority = v ?? 'all'),
-                    ),
-                  ),
-                  Text('${items.length} case(s)', style: const TextStyle(color: AppColors.textMuted, fontSize: 13)),
-                ],
-              ),
+                  onChanged: (v) => setState(() => _query = v),
+                );
+                final status = DropdownButtonFormField<String>(
+                  initialValue: _status,
+                  isExpanded: true,
+                  decoration: const InputDecoration(labelText: 'Status', isDense: true),
+                  items: const [
+                    DropdownMenuItem(value: 'all', child: Text('All statuses')),
+                    DropdownMenuItem(value: 'queued', child: Text('Queued')),
+                    DropdownMenuItem(value: 'active', child: Text('Active')),
+                    DropdownMenuItem(value: 'completed', child: Text('Completed')),
+                    DropdownMenuItem(value: 'escalated', child: Text('Escalated')),
+                  ],
+                  onChanged: (v) => setState(() => _status = v ?? 'all'),
+                );
+                final priority = DropdownButtonFormField<String>(
+                  initialValue: _priority,
+                  isExpanded: true,
+                  decoration: const InputDecoration(labelText: 'Triage priority', isDense: true),
+                  items: const [
+                    DropdownMenuItem(value: 'all', child: Text('All priorities')),
+                    DropdownMenuItem(value: 'emergency', child: Text('Emergency')),
+                    DropdownMenuItem(value: 'urgent', child: Text('Urgent')),
+                    DropdownMenuItem(value: 'routine', child: Text('Routine')),
+                    DropdownMenuItem(value: 'selfCare', child: Text('Self-care')),
+                  ],
+                  onChanged: (v) => setState(() => _priority = v ?? 'all'),
+                );
+                final count = Text('${items.length} case(s)', style: const TextStyle(color: AppColors.textMuted, fontSize: 13));
+
+                if (wide) {
+                  return Row(
+                    children: [
+                      Expanded(flex: 2, child: search),
+                      const SizedBox(width: 12),
+                      Expanded(child: status),
+                      const SizedBox(width: 12),
+                      Expanded(child: priority),
+                      const SizedBox(width: 12),
+                      count,
+                    ],
+                  );
+                }
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    search,
+                    const SizedBox(height: 12),
+                    status,
+                    const SizedBox(height: 12),
+                    priority,
+                    const SizedBox(height: 12),
+                    count,
+                  ],
+                );
+              }),
             ),
           ),
           const SizedBox(height: 16),

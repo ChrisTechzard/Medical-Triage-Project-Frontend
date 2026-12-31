@@ -62,6 +62,12 @@ class MockStore extends ChangeNotifier {
     _persist();
   }
 
+  void resetOnboarding() {
+    hasSeenOnboarding = false;
+    notifyListeners();
+    _persist();
+  }
+
   // --- Auth ---
   AppUser? currentUser;
 
