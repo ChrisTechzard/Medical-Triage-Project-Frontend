@@ -30,6 +30,11 @@ flutter run -d web-server \
 ```
 Then wire endpoint contracts in `lib/core/network/api_endpoints.dart` and replace mock store usage with real repository calls.
 
+## Viewing the three intro screens on web
+The three illustrated intro screens show the exact onboarding messages underneath each illustration. Completion is saved in browser `localStorage`, so returning users land on `/login`.
+- Click **Replay intro** on the login screen, or
+- Open `/onboarding?intro=1` directly (e.g. `http://127.0.0.1:8085/#/onboarding?intro=1`) to always view the three screens.
+
 ## Tests
 ```bash
 flutter analyze
