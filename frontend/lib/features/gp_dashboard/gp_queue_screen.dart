@@ -51,7 +51,7 @@ class _GpQueueScreenState extends ConsumerState<GpQueueScreen> {
         children: [
           Text('Consultation queue', style: Theme.of(context).textTheme.headlineMedium),
           const SizedBox(height: 4),
-          const Text('Review assigned cases by triage priority and status. (Mock data)', style: TextStyle(color: AppColors.textSecondary)),
+          const Text('Review assigned cases by triage priority and status.', style: TextStyle(color: AppColors.textSecondary)),
           const SizedBox(height: 16),
           Card(
             child: Padding(

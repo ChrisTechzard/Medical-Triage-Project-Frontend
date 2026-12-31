@@ -70,7 +70,7 @@ class PatientPrescriptionDetailScreen extends ConsumerWidget {
             ]);
             final right = Column(children: [
               _block(context, 'Secure pickup token (demo)', Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('Show this token/QR at the pharmacy for verification. In real integration this token is issued by the backend and is never generated on the client.', style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                const Text('Show this token/QR at the pharmacy for verification.', style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
                 const SizedBox(height: 14),
                 Center(
                   child: Container(

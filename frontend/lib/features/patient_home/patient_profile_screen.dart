@@ -64,7 +64,6 @@ class PatientProfileScreen extends ConsumerWidget {
           ],
         ]))),
         const SizedBox(height: 16),
-        const Text('Demo note: this preview uses in-memory data only. Sensitive data must be handled securely via backend in production.', style: TextStyle(fontSize: 12, color: AppColors.onSurfaceVariant)),
       ]),
     );
   }

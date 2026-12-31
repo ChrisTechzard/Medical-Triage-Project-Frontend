@@ -99,7 +99,7 @@ class _ConsultationWorkspaceScreenState extends ConsumerState<ConsultationWorksp
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Escalate case?'),
-        content: const Text('This will mark the case as escalated. In real integration this should trigger the backend escalation workflow.'),
+        content: const Text('This will mark the case as escalated for the clinical team.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
           ElevatedButton(style: ElevatedButton.styleFrom(backgroundColor: AppColors.danger), onPressed: () => Navigator.pop(context, true), child: const Text('Escalate')),
@@ -155,8 +155,6 @@ class _ConsultationWorkspaceScreenState extends ConsumerState<ConsultationWorksp
                   padding: const EdgeInsets.only(bottom: 4),
                   child: Text('• ${m.name.text} ${m.strength.text} — ${m.frequency.text} for ${m.duration.text}', style: const TextStyle(fontSize: 13)),
                 ),
-              const SizedBox(height: 12),
-              const Text('This will create a prescription (demo). In real integration this calls the backend and uses the server-issued token/ID.', style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
             ],
           ),
         ),
@@ -469,8 +467,6 @@ class _PrescriptionTab extends StatelessWidget {
               ElevatedButton.icon(onPressed: submitting ? null : onSubmit, icon: submitting ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)) : const Icon(Icons.send_outlined, size: 18), label: Text(submitting ? 'Issuing...' : 'Review & issue')),
             ],
           ),
-          const SizedBox(height: 6),
-          const Text('Demo builder. In real integration, submission calls the backend and the prescription/token/status come from the server.', style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
           const SizedBox(height: 16),
           if (meds.isEmpty)
             _CardBlock(title: 'Medications', child: Padding(

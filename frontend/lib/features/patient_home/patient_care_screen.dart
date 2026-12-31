@@ -64,11 +64,11 @@ class _PatientCareScreenState extends ConsumerState<PatientCareScreen> {
         Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Talk to a clinician', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 18)),
           const SizedBox(height: 8),
-          const Text('Video consultation and calling require a connected backend/provider. This demo does not start real calls.', style: TextStyle(color: AppColors.onSurfaceVariant)),
+          const Text('Video consultation and calling are not available in this preview. No real call is started.', style: TextStyle(color: AppColors.onSurfaceVariant)),
           const SizedBox(height: 12),
           Wrap(spacing: 8, runSpacing: 8, children: [
-            OutlinedButton.icon(onPressed: () => _dialog(context, 'Video consultation', 'Video consultation is not connected in this demo build. No call is started.'), icon: const Icon(Icons.videocam_outlined), label: const Text('Video consultation')),
-            OutlinedButton.icon(onPressed: () => _dialog(context, 'Call', 'Call functionality is not connected in this demo build.'), icon: const Icon(Icons.call_outlined), label: const Text('Call')),
+            OutlinedButton.icon(onPressed: () => _dialog(context, 'Video consultation', 'Video consultation is not available in this preview. No call is started.'), icon: const Icon(Icons.videocam_outlined), label: const Text('Video consultation')),
+            OutlinedButton.icon(onPressed: () => _dialog(context, 'Call', 'Calling is not available in this preview. No call was placed.'), icon: const Icon(Icons.call_outlined), label: const Text('Call')),
           ]),
         ]))),
         const SizedBox(height: 16),

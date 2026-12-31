@@ -115,14 +115,14 @@ void main() {
     GoRouter.of(tester.element(find.text('Replay intro'))).go('/onboarding?intro=1');
     await tester.pumpAndSettle();
 
-    expect(find.text('Connect with licensed doctors by video or chat in minutes -no waiting rooms, no long queues'), findsOneWidget);
+    expect(find.text('Connect with licensed doctors by video or chat in minutes — no waiting rooms, no long queues.'), findsOneWidget);
 
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
-    expect(find.text('Answer a few quick questions to get clear next steps and match the right doctor for your symptoms'), findsOneWidget);
+    expect(find.text('Answer a few quick questions to get clear next steps and be matched with the right doctor for your symptoms.'), findsOneWidget);
 
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
-    expect(find.text('Recieve digital prescriptions, lab requests, and same-day pharmacy delivery straight to your home,.'), findsOneWidget);
+    expect(find.text('Receive digital prescriptions, lab requests, and same-day pharmacy delivery straight to your home.'), findsOneWidget);
   });
 }

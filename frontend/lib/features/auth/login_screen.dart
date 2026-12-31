@@ -185,12 +185,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   ],
                                 ),
                                 const SizedBox(height: 14),
-                                Text(
-                                  'Demo mode: this build uses realistic mock data because backend source/contracts are not available in the repo. '
-                                  'The API layer is modular and can be switched to real endpoints.',
-                                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.textMuted),
-                                ),
-                                const SizedBox(height: 10),
                                 Wrap(
                                   alignment: WrapAlignment.center,
                                   crossAxisAlignment: WrapCrossAlignment.center,

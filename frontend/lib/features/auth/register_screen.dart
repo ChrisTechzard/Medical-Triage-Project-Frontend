@@ -193,7 +193,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    Text('Demo only: information is kept in-memory for this preview and is not sent to a real backend.', style: Theme.of(context).textTheme.bodySmall),
+                    Text('Your details stay in this browser preview and are not sent to a server.', style: Theme.of(context).textTheme.bodySmall),
                     if (!loggedIn) ...[
                       const SizedBox(height: 8),
                       TextButton(onPressed: () => context.go('/login'), child: const Text('Already have an account? Sign in')),

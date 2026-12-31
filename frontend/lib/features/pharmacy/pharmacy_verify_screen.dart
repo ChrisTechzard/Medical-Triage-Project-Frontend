@@ -75,7 +75,7 @@ class _PharmacyVerifyScreenState extends ConsumerState<PharmacyVerifyScreen> {
         children: [
           Text('Verify prescription token', style: Theme.of(context).textTheme.headlineSmall),
           const SizedBox(height: 4),
-          const Text('Enter the patient token to verify and dispense. (Demo verification uses mock store; real integration must call backend.)', style: TextStyle(color: AppColors.textSecondary)),
+          const Text('Enter the patient token to verify and dispense.', style: TextStyle(color: AppColors.textSecondary)),
           const SizedBox(height: 16),
           Card(
             child: Padding(

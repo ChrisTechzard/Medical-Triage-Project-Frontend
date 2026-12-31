@@ -18,15 +18,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final _pages = const [
     _OnboardingData(
       title: 'Care in minutes,\nwherever you are',
-      description: 'Connect with licensed doctors by video or chat in minutes -no waiting rooms, no long queues',
+      description: 'Connect with licensed doctors by video or chat in minutes — no waiting rooms, no long queues.',
     ),
     _OnboardingData(
       title: 'Guided symptom\nchecks, anytime',
-      description: 'Answer a few quick questions to get clear next steps and match the right doctor for your symptoms',
+      description: 'Answer a few quick questions to get clear next steps and be matched with the right doctor for your symptoms.',
     ),
     _OnboardingData(
       title: 'Prescriptions\nbrought to your door',
-      description: 'Recieve digital prescriptions, lab requests, and same-day pharmacy delivery straight to your home,.',
+      description: 'Receive digital prescriptions, lab requests, and same-day pharmacy delivery straight to your home.',
     ),
   ];
 

@@ -262,7 +262,7 @@ class _MedicalProfileScreenState extends ConsumerState<MedicalProfileScreen> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Text('Demo only: profile is stored in-memory/local demo storage for preview. In production this must be securely stored via backend with proper access controls.', style: Theme.of(context).textTheme.bodySmall),
+                    Text('Your medical details stay in this browser preview.', style: Theme.of(context).textTheme.bodySmall),
                   ],
                 ),
               ),
